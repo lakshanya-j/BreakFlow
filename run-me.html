@@ -1,0 +1,679 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content = "width=device-width, initial-scale=1.0">
+  <title>BREAKFLOW | Skip the Queue</title>
+  <style>/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+     scroll-behavior: smooth;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #FFF8E8;
+    color: #26352B;
+    line-height: 1.5;
+}
+
+header {
+  background-color: #315C43;
+  color: #FFF8E8;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+header p{
+  font-size: 14px;
+}
+
+nav{
+  background-color: #F5D76E;
+  padding: 16px 10px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 8px #26352B15;
+}
+
+nav a{
+  color: #26352B;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  display: inline-block;
+  margin: 4px 14px;
+  padding: 5px;
+}
+
+nav a:hover{
+  color: #E66B4E;
+}
+
+section{
+  padding: 55px 8%;
+  scroll-margin-top: 75px; 
+}
+
+section h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.section-text {
+  color: #68756B;
+  margin-bottom: 30px;
+  max-width: 650px;
+}
+
+.welcome{
+  background-color: #F5D76E;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+}
+
+.welcome div{
+  max-width: 650px;
+}
+
+.small-title{
+  color: #315C43;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.welcome h2{
+  font-size: 44px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.welcome p{
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.main-button {
+  display: inline-block;
+  background-color: #315C43;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 23px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.main-button:hover {
+  background-color: #E66B4E;
+}
+
+button {
+  font-family: Arial, sans-serif;
+}
+
+
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 22px;
+}
+
+.food-card{
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 18px;
+  box-shadow: 0 4px 12px #26352B12;
+  transition: transform 0.2s;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+}
+
+.food-picture{
+  height: 180px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  }
+
+.shawarma{
+  background-image: url("https://images.unsplash.com/photo-1629450748686-c86699b710ac?q=80&w=1264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
+.pasta {
+  background-image: url("https://images.unsplash.com/photo-1778362561369-0ca77c0ed121?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
+.juice {
+  background-image: url("https://images.unsplash.com/photo-1607690506833-498e04ab3ffa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
+.fruit{
+  background-image: url("https://plus.unsplash.com/premium_photo-1683133445874-1939d22758df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
+
+.food-card h3 {
+  font-size: 17px;
+  margin: 13px 8px;
+  }
+
+.food-card p{
+  color: #68756B;
+  font-size: 13px;
+  margin: 0 8px;
+}
+
+.booking-section{
+  background-color: #F5D76E;
+  }
+
+form {
+  background-color: white;
+  max-width: 550px;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #26352B12;
+}
+
+form label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 16px;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #D5D5D5;
+  border-radius: 6px;
+  background-color: white;
+  color: #26352B;
+  font-size: 14px;
+}
+
+form input:focus,
+form select:focus{
+  outline: 2px solid #315C43;
+  border-color: #315C43;
+}
+
+form .check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: normal;
+  line-height: 1.5;
+  }
+
+form .check-label input {
+  width: auto;
+  margin: 0;
+}
+
+form button{
+  width: 100%;
+}
+
+#receipt {
+  max-width: 550px;
+  margin-top: 22px;
+  padding: 22px;
+  background-color: white;
+  border-radius: 10px;
+  line-height: 1.8;
+  box-shadow: 0 4px 12px #26352B12;
+}
+
+#receipt h3 {
+  color: #315C43;
+  margin-bottom: 10px;
+}
+
+.order-card{
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  border-left: 5px solid #315C43;
+  box-shadow: 0 3px 10px #26352B10;
+}
+
+.order-card h3{
+  color: #315C43;
+  margin-bottom: 10px;
+}
+
+.order-card p{
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.canteen-section {
+  background-color: #F5D76E;
+}
+
+.smart-container{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.smart-card{
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #26352B12;
+}
+
+.smart-card h3{
+  color: #315C43;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.smart-card p {
+  color: #68756B;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.smart-card input {
+  width:100%;
+  padding:11px;
+  margin: 10px 0;
+  border: 1px solid #D5D5D5;
+  border-radius: 6px;
+}
+
+.smart-card button {
+  background-color: #315C43;
+  color: white;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.smart-card button:hover {
+  background-color: #E66B4E;
+}
+
+#stockList p {
+  padding: 9px 0;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+#demandResult,
+#classResult,
+#wasteResult{
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+footer{
+  background-color: #315C43;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+footer h2 {
+  font-size: 25px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  }
+
+footer p{
+  font-size: 13px;
+  margin: 7px 0;
+}
+
+
+
+@media (max-width: 900px) {
+  .menu-container {
+    grid-template-columns: repeat(2, 1fr);
+    }
+
+  nav a {
+    margin: 5px 8px;
+  }
+
+  .welcome h2{
+    font-size: 36px;
+  }
+}
+
+
+
+@media (max-width: 550px) {
+  section {
+    padding: 38px 6%;
+  }
+
+  .menu-container {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-container{
+    grid-template-columns: 1fr;
+  }
+
+  nav a {
+    font-size: 12px;
+    margin: 4px;
+  }
+
+  .welcome h2{
+    font-size: 30px;
+  }
+
+  header h1{
+    font-size: 29px;
+  }
+
+  form{
+    padding: 20px;
+  }
+}</style>
+</head>
+
+<body>
+  <header>
+    <h1>BREAKFLOW</h1>
+    <p>Skip the queue. Enjoy your break.</p>
+    <p>Made by Logic Legends - Lakshanya and Omar</p>
+    <br>
+    <nav>
+      <a href ="#home">Home</a>
+      <a href ="#menu">Menu</a>
+      <a href ="#booking">Book Food</a>
+      <a href ="#orders">My Orders</a>
+      <a href ="#canteen">Canteen Dashboard</a>
+    </nav>
+  </header>
+  <main>
+    <section id = "home" class = "welcome">
+      <div>
+        <p class = "small-title">YOUR BREAK, YOUR WAY</p>
+        <h2>Less waiting. More Enjoying.</h2>
+        <p>
+          Skip long canteen queues by booking your food
+          before break time. Choose your meal, select
+          your collection date and enjoy a smoother break.
+        </p>
+        <a href = "#booking" class="main-button">Book Your Food</a>
+      </div>
+    </section>
+
+    
+    <section id = "menu">
+      <h2>Today's Menu</h2>
+      <p>Fresh choices ready for your school break.</p>
+      <div class = "menu-container">
+        
+        <div class = "food-card">
+          <div class="food-picture shawarma"></div>
+          <h3>Chicken Shawarma</h3>
+          <p>AED 10</p>
+        </div>
+
+        <div class = "food-card">
+          <div class = "food-picture pasta"></div>
+          <h3>Alfredo Pasta Cup</h3>
+          <p>AED 12</p>
+        </div>
+
+        <div class = "food-card">
+          <div class = "food-picture juice"></div>
+          <h3>Fresh Orange Juice</h3>
+          <p>AED 5</p>
+        </div>
+
+        <div class = "food-card">
+          <div class = "food-picture fruit"></div>
+          <h3>Healthy Fruit Box</h3>
+          <p>AED 6</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <h2>Book Your Food</h2>
+      <p>Choose your meal and reserve it in advance.</p>
+      <form id = "order-form">
+        <label for ="student-name">Student Name</label>
+        <input
+          type="text"
+          id = "student-name"
+          name="student"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for = "class-sec">Class</label>
+        <input
+          type="text"
+          id="class-sec"
+          name = "class_sec"
+          placeholder="Example: 9A"
+          required
+        >
+
+        <label for="meal-select">Choose Your Meal</label>
+        <select id = "meal-select" name="meal" required>
+          <option value="">Select a meal</option>
+          <option value="Chicken Shawarma">Chicken Shawarma - AED 10</option>
+          <option value="Alfredo Pasta Cup">Alfredo Pasta Cup - AED 12</option>
+          <option value="Fresh Orange Juice">Fresh Orange Juice - AED 5</option>
+          <option value="Healthy Fruit Box">Healthy Fruit Box - AED 6</option>
+        </select>
+
+        <label for ="quantity-input">Quantity</label>
+        <input
+          type="number"
+          id="quantity-input"
+          name="quantity"
+          min="1"
+          max="10"
+          value="1"
+          required
+        >
+
+        <label for="booking-type">Booking Type</label>
+        <select id="booking-type" name="booking_type" required>
+          <option value="single">Single Day Booking</option>
+          <option value="monthly">Monthly Booking - 10% Off </option>
+        </select>
+
+        <label for="order-date">Collection Date</label>
+        <input
+          type="date"
+          id="order-date"
+          name="order_date"
+          required
+        >
+
+        <label class = "check-label">
+          <input
+            type = "checkbox"
+            id ="class-drop"
+            name="class_drop"
+            value="yes"
+          >
+          ClassDrop Delivery (+AED 2)
+        </label>
+
+        <button type="submit" class="main-button">
+          Place Order
+        </button>
+      </form>
+      <div id = "receipt">
+        <h3>Your Receipt</h3>
+        <p>Your booking details will appear here.</p>
+      </div>
+    </section>
+
+    <section id="orders">
+      <h2>My Orders</h2>
+      <p>Keep track of your bookings.</p>
+
+      <div id = "orderHistory">
+        <p>No bookings yet.</p>
+      </div>
+    </section>
+
+    <section id="canteen" class="canteen-section">
+      <h2>Canteen Dashboard</h2>
+      <p>Helping the canteen understand food demand and stock.</p>
+      <div class="smart-container">
+        
+        <div class="smart-card">
+          <h3>SmartStock</h3>
+          <p>Check food availability for a selected date.</p>
+          <input type="date" id="stockDate">
+          <div id = "stockList">
+            <p>Stock information will appear here</p>
+          </div>
+        </div>
+
+        <div class="smart-card">
+          <h3>DemandSense</h3>
+          <p>See which meals are most popular</p>
+          <div id="demandResult">
+            <p>Meal demand will appear here.</p>
+          </div>
+        </div>
+
+        <div class="smart-card">
+          <h3>ClassDrop</h3>
+          <p>View classroom delivery bookings</p>
+          <div id="classResult">
+            <p>Delivery information will appear here.</p>
+          </div>
+        </div>
+
+        <div class="smart-card">
+          <h3>WasteWatch</h3>
+          <p>Compare prepared portions with booked portions.</p>
+          <div id="wasteResult">
+            <p>Possible leftover information will appear here.</p>
+          </div>
+        </div>
+            
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h3>BREAKFLOW</h3>
+    <p>Skip the queue. Enjoy your break.</p>
+    <p>Making school breaks smarter, one booking at a time.</p>
+  </footer>
+  <script type="text/python" data-file="logic.py"></script>
+<script>(async function (setup) {
+  var tags = [].slice.call(document.querySelectorAll('script[type="text/python"]'));
+  if (!tags.length) return;
+  var badge = document.createElement('div');
+  badge.textContent = 'Starting Python…';
+  badge.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:2147483647;padding:6px 12px;border-radius:8px;background:#1e3a8a;color:#fff;font:13px sans-serif;pointer-events:none';
+  document.body.appendChild(badge);
+  // Tracebacks keep the student's own lines and drop Pyodide's.
+  function tidy(message) {
+    var keep = true;
+    return String(message).split('\n').filter(function (line) {
+      if (/^\s+File "/.test(line)) keep = !/File "(\/lib\/|<exec>)/.test(line);
+      else if (/^\S/.test(line)) keep = true;
+      return keep;
+    }).join('\n');
+  }
+  try {
+    await new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = setup.base + 'pyodide.js';
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("Python couldn't load. Check your connection and press Run again.")); };
+      document.head.appendChild(s);
+    });
+    var py = await loadPyodide({
+      indexURL: setup.base,
+      stdout: function (s) { console.log(s); },
+      stderr: function (s) { console.warn(s); },
+    });
+    window.pyodide = py;
+    var home = '/home/pyodide/';
+    function write(path, data) {
+      var slash = path.lastIndexOf('/');
+      if (slash > 0) py.FS.mkdirTree(home + path.slice(0, slash));
+      py.FS.writeFile(home + path, data);
+    }
+    var scripts = tags.map(function (tag) {
+      var file = tag.getAttribute('data-file');
+      if (!file) return { name: 'index.html', code: tag.textContent };
+      var found = setup.files.filter(function (f) { return f.path === file && typeof f.content === 'string'; })[0];
+      if (!found) throw new Error(file + " isn't in this project.");
+      return { name: file, code: found.content };
+    });
+    var allCode = scripts.map(function (s) { return s.code; });
+    setup.files.forEach(function (f) {
+      if (typeof f.content !== 'string') return;
+      write(f.path, f.content);
+      if (/\.py$/i.test(f.path)) allCode.push(f.content);
+    });
+    // Libraries' deprecation warnings are nothing a student can act on.
+    py.runPython("import sys, warnings\nsys.path.insert(0, '/home/pyodide')\nwarnings.filterwarnings('ignore', category=DeprecationWarning)");
+    // Uploaded files are downloaded only if the Python mentions them by name.
+    var joined = allCode.join('\n');
+    await Promise.all(setup.files.map(async function (f) {
+      if (!f.url || joined.indexOf(f.path.split('/').pop()) < 0) return;
+      try {
+        var res = await fetch(f.url);
+        if (!res.ok) throw new Error(String(res.status));
+        write(f.path, new Uint8Array(await res.arrayBuffer()));
+      } catch (e) {
+        console.warn("Couldn't load " + f.path + '. Reopen the project and press Run again.');
+      }
+    }));
+    badge.textContent = 'Loading libraries…';
+    await new Promise(function (resolve) { setTimeout(resolve, 30); });
+    await py.loadPackagesFromImports(joined, {
+      messageCallback: function () {},
+      errorCallback: function (s) { console.warn(s); },
+    });
+    await new Promise(function (resolve) { setTimeout(resolve, 30); });
+    for (var i = 0; i < scripts.length; i++) {
+      await py.runPythonAsync(scripts[i].code, { filename: scripts[i].name });
+    }
+    badge.remove();
+    parent.postMessage({ __icodejr: 'python-ready' }, '*');
+  } catch (e) {
+    badge.remove();
+    console.error(tidy(e && e.message ? e.message : e));
+  }
+})({"base":"https://cdn.jsdelivr.net/pyodide/v314.0.7/full/","files":[{"path":"index.html","content":"\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content = \"width=device-width, initial-scale=1.0\">\n  \u003ctitle>BREAKFLOW | Skip the Queue\u003c/title>\n  \u003clink rel=\"stylesheet\" href=\"style.css\">\n\u003c/head>\n\n\u003cbody>\n  \u003cheader>\n    \u003ch1>BREAKFLOW\u003c/h1>\n    \u003cp>Skip the queue. Enjoy your break.\u003c/p>\n    \u003cp>Made by Logic Legends - Lakshanya and Omar\u003c/p>\n    \u003cbr>\n    \u003cnav>\n      \u003ca href =\"#home\">Home\u003c/a>\n      \u003ca href =\"#menu\">Menu\u003c/a>\n      \u003ca href =\"#booking\">Book Food\u003c/a>\n      \u003ca href =\"#orders\">My Orders\u003c/a>\n      \u003ca href =\"#canteen\">Canteen Dashboard\u003c/a>\n    \u003c/nav>\n  \u003c/header>\n  \u003cmain>\n    \u003csection id = \"home\" class = \"welcome\">\n      \u003cdiv>\n        \u003cp class = \"small-title\">YOUR BREAK, YOUR WAY\u003c/p>\n        \u003ch2>Less waiting. More Enjoying.\u003c/h2>\n        \u003cp>\n          Skip long canteen queues by booking your food\n          before break time. Choose your meal, select\n          your collection date and enjoy a smoother break.\n        \u003c/p>\n        \u003ca href = \"#booking\" class=\"main-button\">Book Your Food\u003c/a>\n      \u003c/div>\n    \u003c/section>\n\n    \n    \u003csection id = \"menu\">\n      \u003ch2>Today's Menu\u003c/h2>\n      \u003cp>Fresh choices ready for your school break.\u003c/p>\n      \u003cdiv class = \"menu-container\">\n        \n        \u003cdiv class = \"food-card\">\n          \u003cdiv class=\"food-picture shawarma\">\u003c/div>\n          \u003ch3>Chicken Shawarma\u003c/h3>\n          \u003cp>AED 10\u003c/p>\n        \u003c/div>\n\n        \u003cdiv class = \"food-card\">\n          \u003cdiv class = \"food-picture pasta\">\u003c/div>\n          \u003ch3>Alfredo Pasta Cup\u003c/h3>\n          \u003cp>AED 12\u003c/p>\n        \u003c/div>\n\n        \u003cdiv class = \"food-card\">\n          \u003cdiv class = \"food-picture juice\">\u003c/div>\n          \u003ch3>Fresh Orange Juice\u003c/h3>\n          \u003cp>AED 5\u003c/p>\n        \u003c/div>\n\n        \u003cdiv class = \"food-card\">\n          \u003cdiv class = \"food-picture fruit\">\u003c/div>\n          \u003ch3>Healthy Fruit Box\u003c/h3>\n          \u003cp>AED 6\u003c/p>\n        \u003c/div>\n      \u003c/div>\n    \u003c/section>\n\n    \u003csection id=\"booking\" class=\"booking-section\">\n      \u003ch2>Book Your Food\u003c/h2>\n      \u003cp>Choose your meal and reserve it in advance.\u003c/p>\n      \u003cform id = \"order-form\">\n        \u003clabel for =\"student-name\">Student Name\u003c/label>\n        \u003cinput\n          type=\"text\"\n          id = \"student-name\"\n          name=\"student\"\n          placeholder=\"Enter your name\"\n          required\n        >\n\n        \u003clabel for = \"class-sec\">Class\u003c/label>\n        \u003cinput\n          type=\"text\"\n          id=\"class-sec\"\n          name = \"class_sec\"\n          placeholder=\"Example: 9A\"\n          required\n        >\n\n        \u003clabel for=\"meal-select\">Choose Your Meal\u003c/label>\n        \u003cselect id = \"meal-select\" name=\"meal\" required>\n          \u003coption value=\"\">Select a meal\u003c/option>\n          \u003coption value=\"Chicken Shawarma\">Chicken Shawarma - AED 10\u003c/option>\n          \u003coption value=\"Alfredo Pasta Cup\">Alfredo Pasta Cup - AED 12\u003c/option>\n          \u003coption value=\"Fresh Orange Juice\">Fresh Orange Juice - AED 5\u003c/option>\n          \u003coption value=\"Healthy Fruit Box\">Healthy Fruit Box - AED 6\u003c/option>\n        \u003c/select>\n\n        \u003clabel for =\"quantity-input\">Quantity\u003c/label>\n        \u003cinput\n          type=\"number\"\n          id=\"quantity-input\"\n          name=\"quantity\"\n          min=\"1\"\n          max=\"10\"\n          value=\"1\"\n          required\n        >\n\n        \u003clabel for=\"booking-type\">Booking Type\u003c/label>\n        \u003cselect id=\"booking-type\" name=\"booking_type\" required>\n          \u003coption value=\"single\">Single Day Booking\u003c/option>\n          \u003coption value=\"monthly\">Monthly Booking - 10% Off \u003c/option>\n        \u003c/select>\n\n        \u003clabel for=\"order-date\">Collection Date\u003c/label>\n        \u003cinput\n          type=\"date\"\n          id=\"order-date\"\n          name=\"order_date\"\n          required\n        >\n\n        \u003clabel class = \"check-label\">\n          \u003cinput\n            type = \"checkbox\"\n            id =\"class-drop\"\n            name=\"class_drop\"\n            value=\"yes\"\n          >\n          ClassDrop Delivery (+AED 2)\n        \u003c/label>\n\n        \u003cbutton type=\"submit\" class=\"main-button\">\n          Place Order\n        \u003c/button>\n      \u003c/form>\n      \u003cdiv id = \"receipt\">\n        \u003ch3>Your Receipt\u003c/h3>\n        \u003cp>Your booking details will appear here.\u003c/p>\n      \u003c/div>\n    \u003c/section>\n\n    \u003csection id=\"orders\">\n      \u003ch2>My Orders\u003c/h2>\n      \u003cp>Keep track of your bookings.\u003c/p>\n\n      \u003cdiv id = \"orderHistory\">\n        \u003cp>No bookings yet.\u003c/p>\n      \u003c/div>\n    \u003c/section>\n\n    \u003csection id=\"canteen\" class=\"canteen-section\">\n      \u003ch2>Canteen Dashboard\u003c/h2>\n      \u003cp>Helping the canteen understand food demand and stock.\u003c/p>\n      \u003cdiv class=\"smart-container\">\n        \n        \u003cdiv class=\"smart-card\">\n          \u003ch3>SmartStock\u003c/h3>\n          \u003cp>Check food availability for a selected date.\u003c/p>\n          \u003cinput type=\"date\" id=\"stockDate\">\n          \u003cdiv id = \"stockList\">\n            \u003cp>Stock information will appear here\u003c/p>\n          \u003c/div>\n        \u003c/div>\n\n        \u003cdiv class=\"smart-card\">\n          \u003ch3>DemandSense\u003c/h3>\n          \u003cp>See which meals are most popular\u003c/p>\n          \u003cdiv id=\"demandResult\">\n            \u003cp>Meal demand will appear here.\u003c/p>\n          \u003c/div>\n        \u003c/div>\n\n        \u003cdiv class=\"smart-card\">\n          \u003ch3>ClassDrop\u003c/h3>\n          \u003cp>View classroom delivery bookings\u003c/p>\n          \u003cdiv id=\"classResult\">\n            \u003cp>Delivery information will appear here.\u003c/p>\n          \u003c/div>\n        \u003c/div>\n\n        \u003cdiv class=\"smart-card\">\n          \u003ch3>WasteWatch\u003c/h3>\n          \u003cp>Compare prepared portions with booked portions.\u003c/p>\n          \u003cdiv id=\"wasteResult\">\n            \u003cp>Possible leftover information will appear here.\u003c/p>\n          \u003c/div>\n        \u003c/div>\n            \n      \u003c/div>\n    \u003c/section>\n  \u003c/main>\n\n  \u003cfooter>\n    \u003ch3>BREAKFLOW\u003c/h3>\n    \u003cp>Skip the queue. Enjoy your break.\u003c/p>\n    \u003cp>Making school breaks smarter, one booking at a time.\u003c/p>\n  \u003c/footer>\n  \u003cscript type=\"text/python\" src=\"logic.py\">\u003c/script>\n\u003c/body>"},{"path":"style.css","content":"* {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n}\n\nhtml{\n     scroll-behavior: smooth;\n}\n\nbody{\n    font-family: Arial, sans-serif;\n    background-color: #FFF8E8;\n    color: #26352B;\n    line-height: 1.5;\n}\n\nheader {\n  background-color: #315C43;\n  color: #FFF8E8;\n  text-align: center;\n  padding: 25px 15px;\n}\n\nheader h1 {\n  font-size: 36px;\n  letter-spacing: 3px;\n  margin-bottom: 5px;\n}\n\nheader p{\n  font-size: 14px;\n}\n\nnav{\n  background-color: #F5D76E;\n  padding: 16px 10px;\n  text-align: center;\n  position: sticky;\n  top: 0;\n  z-index: 100;\n  box-shadow: 0 3px 8px #26352B15;\n}\n\nnav a{\n  color: #26352B;\n  text-decoration: none;\n  font-size: 14px;\n  font-weight: bold;\n  display: inline-block;\n  margin: 4px 14px;\n  padding: 5px;\n}\n\nnav a:hover{\n  color: #E66B4E;\n}\n\nsection{\n  padding: 55px 8%;\n  scroll-margin-top: 75px; \n}\n\nsection h2 {\n  font-size: 30px;\n  margin-bottom: 10px;\n}\n\n.section-text {\n  color: #68756B;\n  margin-bottom: 30px;\n  max-width: 650px;\n}\n\n.welcome{\n  background-color: #F5D76E;\n  min-height: 410px;\n  display: flex;\n  align-items: center;\n}\n\n.welcome div{\n  max-width: 650px;\n}\n\n.small-title{\n  color: #315C43;\n  font-size: 12px;\n  font-weight: bold;\n  letter-spacing: 2px;\n  margin-bottom: 15px;\n}\n\n.welcome h2{\n  font-size: 44px;\n  line-height: 1.15;\n  margin-bottom: 18px;\n}\n\n.welcome p{\n  max-width: 520px;\n  font-size: 16px;\n  line-height: 1.7;\n}\n\n.main-button {\n  display: inline-block;\n  background-color: #315C43;\n  color: white;\n  border: none;\n  border-radius: 7px;\n  padding: 13px 23px;\n  margin-top: 18px;\n  font-size: 15px;\n  font-weight: bold;\n  text-decoration: none;\n  cursor: pointer;\n}\n\n.main-button:hover {\n  background-color: #E66B4E;\n}\n\nbutton {\n  font-family: Arial, sans-serif;\n}\n\n\n.menu-container {\n  display: grid;\n  grid-template-columns: repeat(4,1fr);\n  gap: 22px;\n}\n\n.food-card{\n  background-color: white;\n  border-radius: 12px;\n  overflow: hidden;\n  text-align: center;\n  padding-bottom: 18px;\n  box-shadow: 0 4px 12px #26352B12;\n  transition: transform 0.2s;\n}\n\n.food-card:hover {\n  transform: translateY(-5px);\n}\n\n.food-picture{\n  height: 180px;\n  width: 100%;\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n  }\n\n.shawarma{\n  background-image: url(\"https://images.unsplash.com/photo-1629450748686-c86699b710ac?q=80&w=1264&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D\");\n}\n.pasta {\n  background-image: url(\"https://images.unsplash.com/photo-1778362561369-0ca77c0ed121?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D\");\n}\n.juice {\n  background-image: url(\"https://images.unsplash.com/photo-1607690506833-498e04ab3ffa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D\");\n}\n.fruit{\n  background-image: url(\"https://plus.unsplash.com/premium_photo-1683133445874-1939d22758df?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D\");\n}\n\n.food-card h3 {\n  font-size: 17px;\n  margin: 13px 8px;\n  }\n\n.food-card p{\n  color: #68756B;\n  font-size: 13px;\n  margin: 0 8px;\n}\n\n.booking-section{\n  background-color: #F5D76E;\n  }\n\nform {\n  background-color: white;\n  max-width: 550px;\n  padding: 28px;\n  border-radius: 12px;\n  box-shadow: 0 4px 12px #26352B12;\n}\n\nform label {\n  display: block;\n  font-size: 14px;\n  font-weight: bold;\n  margin-top: 16px;\n}\n\nform input,\nform select {\n  width: 100%;\n  padding: 12px;\n  margin-top: 7px;\n  border: 1px solid #D5D5D5;\n  border-radius: 6px;\n  background-color: white;\n  color: #26352B;\n  font-size: 14px;\n}\n\nform input:focus,\nform select:focus{\n  outline: 2px solid #315C43;\n  border-color: #315C43;\n}\n\nform .check-label {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-weight: normal;\n  line-height: 1.5;\n  }\n\nform .check-label input {\n  width: auto;\n  margin: 0;\n}\n\nform button{\n  width: 100%;\n}\n\n#receipt {\n  max-width: 550px;\n  margin-top: 22px;\n  padding: 22px;\n  background-color: white;\n  border-radius: 10px;\n  line-height: 1.8;\n  box-shadow: 0 4px 12px #26352B12;\n}\n\n#receipt h3 {\n  color: #315C43;\n  margin-bottom: 10px;\n}\n\n.order-card{\n  background-color: white;\n  padding: 20px;\n  margin: 15px 0;\n  border-radius: 10px;\n  border-left: 5px solid #315C43;\n  box-shadow: 0 3px 10px #26352B10;\n}\n\n.order-card h3{\n  color: #315C43;\n  margin-bottom: 10px;\n}\n\n.order-card p{\n  font-size: 14px;\n  margin: 6px 0;\n}\n\n.canteen-section {\n  background-color: #F5D76E;\n}\n\n.smart-container{\n  display: grid;\n  grid-template-columns: repeat(2,1fr);\n  gap: 22px;\n}\n\n.smart-card{\n  background-color: white;\n  padding: 25px;\n  border-radius: 12px;\n  box-shadow: 0 4px 12px #26352B12;\n}\n\n.smart-card h3{\n  color: #315C43;\n  font-size: 20px;\n  margin-bottom: 12px;\n}\n\n.smart-card p {\n  color: #68756B;\n  font-size: 14px;\n  line-height: 1.6;\n}\n\n.smart-card input {\n  width:100%;\n  padding:11px;\n  margin: 10px 0;\n  border: 1px solid #D5D5D5;\n  border-radius: 6px;\n}\n\n.smart-card button {\n  background-color: #315C43;\n  color: white;\n  padding: 11px 17px;\n  border: none;\n  border-radius: 6px;\n  font-weight: bold;\n  cursor: pointer;\n}\n\n.smart-card button:hover {\n  background-color: #E66B4E;\n}\n\n#stockList p {\n  padding: 9px 0;\n  border-bottom: 1px solid #EEEEEE;\n}\n\n#demandResult,\n#classResult,\n#wasteResult{\n  margin-top: 12px;\n  font-size: 14px;\n  line-height: 1.6;\n}\n\n\nfooter{\n  background-color: #315C43;\n  color: white;\n  text-align: center;\n  padding: 30px 15px;\n}\n\nfooter h2 {\n  font-size: 25px;\n  letter-spacing: 2px;\n  margin-bottom: 10px;\n  }\n\nfooter p{\n  font-size: 13px;\n  margin: 7px 0;\n}\n\n\n\n@media (max-width: 900px) {\n  .menu-container {\n    grid-template-columns: repeat(2, 1fr);\n    }\n\n  nav a {\n    margin: 5px 8px;\n  }\n\n  .welcome h2{\n    font-size: 36px;\n  }\n}\n\n\n\n@media (max-width: 550px) {\n  section {\n    padding: 38px 6%;\n  }\n\n  .menu-container {\n    grid-template-columns: 1fr;\n  }\n\n  .smart-container{\n    grid-template-columns: 1fr;\n  }\n\n  nav a {\n    font-size: 12px;\n    margin: 4px;\n  }\n\n  .welcome h2{\n    font-size: 30px;\n  }\n\n  header h1{\n    font-size: 29px;\n  }\n\n  form{\n    padding: 20px;\n  }\n}"},{"path":"logic.py","content":"from datetime import date, timedelta\nfrom collections import Counter\nfrom html import escape\n\nfrom js import document\nfrom pyodide.ffi import create_proxy\n\nMENU = {\n  \"Chicken Shawarma\":{\"price\":10,\"stock\":30},\n  \"Alfredo Pasta Cup\":{\"price\":12,\"stock\":25},\n  \"Fresh Orange Juice\":{\"price\":5,\"stock\":35},\n  \"Healthy Fruit Box\":{\"price\":6,\"stock\":25}\n}\n\norders = []\nstock_changes = []\nevent_proxies = []\nnext_order_id = 1\n\n\ndef school_days(start_date,number=20):\n  days=[]\n  current= start_date\n  \n  while len(days) \u003c number:\n    if current.weekday() \u003c 5:\n      days.append(current)\n    current += timedelta(days=1)\n  return days\n\ndef date_from_text(value):\n  return date.fromisoformat(value)\n\ndef booked_quantity(meal,booking_date):\n  total=0\n  for order in orders:\n    if order[\"meal\"] == meal:\n      if booking_date in order[\"dates\"]:\n        total += order[\"quantity\"]\n  return total\n\ndef prepared_quantity(meal):\n  return MENU[meal][\"stock\"]\n\ndef available_quantity(meal,booking_date):\n  return prepared_quantity(meal)-booked_quantity(meal,booking_date)\n\ndef place_order(data):\n  global next_order_id\n\n  student = data[\"student\"].strip()\n  class_sec = data[\"class_sec\"].strip()\n  meal = data[\"meal\"]\n  quantity = int(data[\"quantity\"])\n  booking_type = data[\"booking_type\"]\n  if booking_type not in [\"single\",\"monthly\"]:\n    raise ValueError(\"Please select a valid booking type\")\n  order_date = date_from_text(data[\"order_date\"])\n  class_drop = data[\"class_drop\"]\n\n  if not student or not class_sec:\n    raise ValueError(\"Please enter your name and class\")\n    \n  if meal not in MENU:\n    raise ValueError(\"Please select a valid meal\")\n    \n  if quantity \u003c 1 or quantity > 10:\n    raise ValueError(\"Quantity must be between 1 and 10\")\n    \n  if order_date \u003c date.today():\n    raise ValueError(\"Please choose today or a future date\")\n    \n  if order_date.weekday() >= 5:\n    raise ValueError(\"Bookings are only available on school days\")\n    \n  if booking_type == \"monthly\":\n    dates = school_days(order_date,20)\n    \n  else:\n    dates = [order_date]\n\n  for day in dates:\n    if available_quantity(meal,day) \u003c quantity:\n      raise ValueError(\"Not enough stock available for\" + day.strftime(\"%d %B %Y\")+\".\")\n  \n  price = MENU[meal][\"price\"]\n  subtotal = price*quantity*len(dates)\n  discount = 0\n\n  if booking_type==\"monthly\":\n    discount=subtotal * 0.10\n\n  delivery_fee = 2 if class_drop else 0\n  total = subtotal - discount + delivery_fee\n\n  order = {\n    \"id\": next_order_id,\n    \"student\": student,\n    \"class_sec\":class_sec,\n    \"meal\":meal,\n    \"quantity\":quantity,\n    \"booking_type\":booking_type,\n    \"dates\":dates,\n    \"class_drop\":class_drop,\n    \"subtotal\":subtotal,\n    \"discount\":discount,\n    \"delivery_fee\":delivery_fee,\n    \"total\":total\n  }\n\n  orders.append(order)\n  next_order_id += 1\n  return order\n\ndef show_receipt(order):\n  dates_text = \", \".join(\n    day.strftime(\"%d %b %Y\") for day in order[\"dates\"]\n  )\n\n  delivery = \"Yes\" if order[\"class_drop\"] else \"No\"\n\n  document.getElementById(\"receipt\").innerHTML = f\"\"\"\n      \u003ch3>Booking Confirmed!\u003c/h3>\n      \u003cp>\u003cb>Order Number:\u003c/b> #{order['id']}\u003c/p>\n      \u003cp>\u003cb>Student:\u003c/b>{escape(order['student'])}\u003c/p>\n      \u003cp>\u003cb>Class:\u003c/b>{escape(order['class_sec'])}\u003c/p>\n      \u003cp>\u003cb>Meal:\u003c/b>{escape(order['meal'])}\u003c/p>\n      \u003cp>\u003cb>Quantity:\u003c/b>{order['quantity']}\u003c/p>\n      \u003cp>\u003cb>Booking Dates:\u003c/b>{dates_text}\u003c/p>\n      \u003cp>\u003cb>Class Drop:\u003c/b>{delivery}\u003c/p>\n      \u003cp>\u003cb>Subtotal:\u003c/b> AED{order['subtotal']:.2f}\u003c/p>\n      \u003cp>\u003cb>Monthly Discount:\u003c/b> AED{order['discount']:.2f}\u003c/p>\n      \u003cp>\u003cb>Delivery Fee:\u003c/b> AED{order['delivery_fee']:.2f}\u003c/p>\n      \u003ch3>Total:AED {order['total']:.2f}\u003c/h3>\n  \"\"\"\n\ndef order_history():\n  area = document.getElementById(\"orderHistory\")\n\n  if not orders:\n    area.innerHTML = \"\u003cp>No bookings yet\u003c/p>\"\n    return\n\n  result = \"\"\n\n  for order in reversed(orders):\n    result += f\"\"\"\n        \u003cdiv class = \"order-card\">\n            \u003ch3>Order #{order['id']}\u003c/h3>\n            \u003cp>\u003cb>Student:\u003c/b>{escape(order['student'])}\u003c/p>\n            \u003cp>\u003cb>Class:\u003c/b>{escape(order['class_sec'])}\u003c/p>\n            \u003cp>\u003cb>Meal:\u003c/b>{escape(order['meal'])}\u003c/p>\n            \u003cp>\u003cb>Quantity:\u003c/b>{order['quantity']}\u003c/p>\n            \u003cp>\u003cb>Booking Type:\u003c/b>{order['booking_type'].title()}\u003c/p>\n            \u003cp>\u003cb>Number of Days:\u003c/b>{len(order['dates'])}\u003c/p>\n            \u003cp>\u003cb>Total:\u003c/b> AED {order['total']:.2f}\u003c/p>\n        \u003c/div>\n    \"\"\"\n  area.innerHTML = result\n\ndef demand_sense():\n  area= document.getElementById(\"demandResult\")\n  \n  if not orders:\n    area.innerHTML = \"\u003cp>Meal demand will appear after bookings.\u003c/p>\"\n    return\n  counts = Counter()\n\n  for order in orders:\n    counts[order[\"meal\"]]+= order[\"quantity\"]*len(order[\"dates\"])\n\n  result = \"\u003ch4>Most Popular Meals\u003c/h4>\"\n\n  for meal, amount in counts.most_common():\n    result += f\"\u003cp>{escape(meal)} :{amount} portions booked\u003c/p>\"\n\n  area.innerHTML = result\n\ndef smart_stock():\n  area=document.getElementById(\"stockList\")\n  \n  date_input = document.getElementById(\"stockDate\").value\n  \n  if not date_input:\n    area.innerHTML = \"\u003cp>Select a date to check stock.\u003c/p>\"\n    return\n \n  selected_date = date_from_text(date_input)\n  result = \"\"\n  \n  for meal in MENU:\n    available = available_quantity(meal,selected_date)\n    result += f\"\"\"\n        \u003cp>\u003cb>{escape(meal)}\u003c/b>\u003cbr>\n        Available: {available} portions\u003c/p>\n    \"\"\"\n  area.innerHTML = result\n\ndef update_stock(meal,amount):\n  if meal not in MENU:\n    return\n\n  MENU[meal][\"stock\"] += amount\n  stock_changes.append({\n    \"meal \":meal,\n    \"amount \":amount\n  })\n\ndef class_drop_report():\n  area = document.getElementById(\"classResult\")\n  \n  deliveries = [order for order in orders if order[\"class_drop\"]]\n\n  if not deliveries:\n    area.innerHTML = \"\u003cp>No ClassDrop Bookings yet.\u003c/p>\"\n    return\n\n  result=\"\"\n\n  for order in deliveries:\n    result += f\"\"\"\n        \u003cp>\u003cb>{escape(order['student'])}\u003c/b>\n        -Class {escape(order['class_sec'])}\n        - {escape(order['meal'])}\n        - {order['quantity']} portions\u003c/p>\n    \"\"\"\n  area.innerHTML = result\n\ndef waste_watch():\n  area = document.getElementById(\"wasteResult\")\n  date_input = document.getElementById(\"stockDate\").value\n\n  if not date_input:\n    area.innerHTML = \"\u003cp>Select a date to estimate possible leftovers.\u003c/p>\"\n    return\n    \n  if not orders:\n    area.innerHTML=\"\u003cp>Booking information is needed to estimate possible leftovers.\u003c/p>\"\n    return\n\n  selected_date = date_from_text(date_input)\n  result = \"\"\n\n  for meal in MENU:\n    booked = booked_quantity(meal,selected_date)\n    prepared = MENU[meal][\"stock\"]\n    difference = prepared - booked\n    \n    if difference >=0:\n      message = str(difference)+\"portions not booked\"\n    else:\n      message = \"More portions booked than the current stock figure\"\n    \n    result +=f\"\"\"\n        \u003cp>\u003cb>{escape(meal)}\u003c/b>\u003cbr>\n        Booked : {booked}\u003cbr>\n        Stock figure:{prepared}\u003cbr>\n        {message}\u003c/p>\n    \"\"\"\n  area.innerHTML = result\n\ndef refresh_dashboard():\n  smart_stock()\n  demand_sense()\n  class_drop_report()\n  waste_watch()\n\ndef handle_order(event):\n  event.preventDefault()\n\n  try:\n    data={\n      \"student\":document.getElementById(\"student-name\").value,\n      \"class_sec\":document.getElementById(\"class-sec\").value,\n      \"meal\":document.getElementById(\"meal-select\").value,\n      \"quantity\":document.getElementById(\"quantity-input\").value,\n      \"booking_type\":document.getElementById(\"booking-type\").value,\n      \"order_date\":document.getElementById(\"order-date\").value,\n      \"class_drop\":document.getElementById(\"class-drop\").checked\n    }\n\n    order=place_order(data)\n    \n    show_receipt(order)\n    order_history()\n    refresh_dashboard()\n\n  except Exception as error:\n    document.getElementById(\"receipt\").innerHTML = f\"\"\"\n        \u003ch3>Booking Not Completed\u003c/h3>\n        \u003cp>{escape(str(error))}\u003c/p>\n    \"\"\"\n\ndef handle_stock_date(event):\n  smart_stock()\n  waste_watch()\n\ndef make_nav_handler(section_id):\n  \n  def handle_click(event):\n    event.preventDefault()\n    section=document.getElementById(section_id)\n    \n    if section:\n      section.scrollIntoView()\n\n  return create_proxy(handle_click)\n\ndef setup_navigation():\n  links = document.querySelectorAll(\"nav a\")\n  \n  for link in links:\n    section_id = link.getAttribute(\"href\").replace(\"#\",\"\")\n    proxy= make_nav_handler(section_id)\n    link.addEventListener(\"click\",proxy)\n    event_proxies.append(proxy)\n\ndef setup_events():\n  setup_navigation()\n  \n  form = document.getElementById(\"order-form\")\n  \n  if form:\n    proxy=create_proxy(handle_order)\n    form.addEventListener(\"submit\",proxy)\n    event_proxies.append(proxy)\n  stock_date = document.getElementById(\"stockDate\")\n  \n  if stock_date:\n    proxy = create_proxy(handle_stock_date)\n    stock_date.addEventListener(\"change\",proxy)\n    event_proxies.append(proxy)\n  order_date=document.getElementById(\"order-date\")\n  \n  if order_date:\n    order_date.min = date.today().isoformat()\n  \n  order_history()\n  refresh_dashboard()\n\nsetup_events()"}]});</script></body>

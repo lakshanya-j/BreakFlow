@@ -1,0 +1,201 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content = "width=device-width, initial-scale=1.0">
+  <title>BREAKFLOW | Skip the Queue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>BREAKFLOW</h1>
+    <p>Skip the queue. Enjoy your break.</p>
+    <p>Made by Logic Legends - Lakshanya and Omar</p>
+    <br>
+    <nav>
+      <a href ="#home">Home</a>
+      <a href ="#menu">Menu</a>
+      <a href ="#booking">Book Food</a>
+      <a href ="#orders">My Orders</a>
+      <a href ="#canteen">Canteen Dashboard</a>
+    </nav>
+  </header>
+  <main>
+    <section id = "home" class = "welcome">
+      <div>
+        <p class = "small-title">YOUR BREAK, YOUR WAY</p>
+        <h2>Less waiting. More Enjoying.</h2>
+        <p>
+          Skip long canteen queues by booking your food
+          before break time. Choose your meal, select
+          your collection date and enjoy a smoother break.
+        </p>
+        <a href = "#booking" class="main-button">Book Your Food</a>
+      </div>
+    </section>
+
+    
+    <section id = "menu">
+      <h2>Today's Menu</h2>
+      <p>Fresh choices ready for your school break.</p>
+      <div class = "menu-container">
+        
+        <div class = "food-card">
+          <div class="food-picture shawarma"></div>
+          <h3>Chicken Shawarma</h3>
+          <p>AED 10</p>
+        </div>
+
+        <div class = "food-card">
+          <div class = "food-picture pasta"></div>
+          <h3>Alfredo Pasta Cup</h3>
+          <p>AED 12</p>
+        </div>
+
+        <div class = "food-card">
+          <div class = "food-picture juice"></div>
+          <h3>Fresh Orange Juice</h3>
+          <p>AED 5</p>
+        </div>
+
+        <div class = "food-card">
+          <div class = "food-picture fruit"></div>
+          <h3>Healthy Fruit Box</h3>
+          <p>AED 6</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <h2>Book Your Food</h2>
+      <p>Choose your meal and reserve it in advance.</p>
+      <form id = "order-form">
+        <label for ="student-name">Student Name</label>
+        <input
+          type="text"
+          id = "student-name"
+          name="student"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for = "class-sec">Class</label>
+        <input
+          type="text"
+          id="class-sec"
+          name = "class_sec"
+          placeholder="Example: 9A"
+          required
+        >
+
+        <label for="meal-select">Choose Your Meal</label>
+        <select id = "meal-select" name="meal" required>
+          <option value="">Select a meal</option>
+          <option value="Chicken Shawarma">Chicken Shawarma - AED 10</option>
+          <option value="Alfredo Pasta Cup">Alfredo Pasta Cup - AED 12</option>
+          <option value="Fresh Orange Juice">Fresh Orange Juice - AED 5</option>
+          <option value="Healthy Fruit Box">Healthy Fruit Box - AED 6</option>
+        </select>
+
+        <label for ="quantity-input">Quantity</label>
+        <input
+          type="number"
+          id="quantity-input"
+          name="quantity"
+          min="1"
+          max="10"
+          value="1"
+          required
+        >
+
+        <label for="booking-type">Booking Type</label>
+        <select id="booking-type" name="booking_type" required>
+          <option value="single">Single Day Booking</option>
+          <option value="monthly">Monthly Booking - 10% Off </option>
+        </select>
+
+        <label for="order-date">Collection Date</label>
+        <input
+          type="date"
+          id="order-date"
+          name="order_date"
+          required
+        >
+
+        <label class = "check-label">
+          <input
+            type = "checkbox"
+            id ="class-drop"
+            name="class_drop"
+            value="yes"
+          >
+          ClassDrop Delivery (+AED 2)
+        </label>
+
+        <button type="submit" class="main-button">
+          Place Order
+        </button>
+      </form>
+      <div id = "receipt">
+        <h3>Your Receipt</h3>
+        <p>Your booking details will appear here.</p>
+      </div>
+    </section>
+
+    <section id="orders">
+      <h2>My Orders</h2>
+      <p>Keep track of your bookings.</p>
+
+      <div id = "orderHistory">
+        <p>No bookings yet.</p>
+      </div>
+    </section>
+
+    <section id="canteen" class="canteen-section">
+      <h2>Canteen Dashboard</h2>
+      <p>Helping the canteen understand food demand and stock.</p>
+      <div class="smart-container">
+        
+        <div class="smart-card">
+          <h3>SmartStock</h3>
+          <p>Check food availability for a selected date.</p>
+          <input type="date" id="stockDate">
+          <div id = "stockList">
+            <p>Stock information will appear here</p>
+          </div>
+        </div>
+
+        <div class="smart-card">
+          <h3>DemandSense</h3>
+          <p>See which meals are most popular</p>
+          <div id="demandResult">
+            <p>Meal demand will appear here.</p>
+          </div>
+        </div>
+
+        <div class="smart-card">
+          <h3>ClassDrop</h3>
+          <p>View classroom delivery bookings</p>
+          <div id="classResult">
+            <p>Delivery information will appear here.</p>
+          </div>
+        </div>
+
+        <div class="smart-card">
+          <h3>WasteWatch</h3>
+          <p>Compare prepared portions with booked portions.</p>
+          <div id="wasteResult">
+            <p>Possible leftover information will appear here.</p>
+          </div>
+        </div>
+            
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h3>BREAKFLOW</h3>
+    <p>Skip the queue. Enjoy your break.</p>
+    <p>Making school breaks smarter, one booking at a time.</p>
+  </footer>
+  <script type="text/python" src="logic.py"></script>
+</body>
